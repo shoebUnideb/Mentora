@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { LuBadgeCheck, LuMessageCircle, LuUserCheck } from "react-icons/lu";
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
@@ -60,60 +61,75 @@ const Home = () => {
 
   return (
     <div className="home-container">
+
       {/* Hero Section */}
-      <section className="hero-section" style={{
-        backgroundImage: `linear-gradient(135deg, rgba(248, 249, 250, 0.7) 0%, rgba(232, 240, 254, 0.7) 100%), url('/hero-animation.gif')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed'
-      }}>
-        <div className="hero-overlay">
-          <div className="hero-left">
-            <div className="hero-content">
-              <h1 className="hero-title" style={{color: 'black'}}>Find Your Perfect Mentor...</h1>
-              <p className="hero-subtitle">
-                
-              </p>
-              <div className="hero-buttons">
-              {!isAuthenticated ? (
-                <>
-                  <Link to="/signup" className="btn btn-primary btn-lg">
-                    Become a Tutor
-                  </Link>
-                  <Link to="/browse-mentors" className="btn btn-outline btn-lg">
-                    Browse Tutor
-                  </Link>
-                </>
-              ) : user.role === 'student' ? (
-                <>
-                  <Link to="/browse-mentors" className="btn btn-primary btn-lg">
-                    Find Your Tutor
-                  </Link>
-                  <Link to="/student-dashboard" className="btn btn-outline btn-lg">
-                    Dashboard
-                  </Link>
-                </>
-              ) : user.role === 'mentor' ? (
-                <Link to="/mentor-dashboard" className="btn btn-primary btn-lg">
-                  Your Dashboard
-                </Link>
-              ) : (
-                <Link to="/admin-dashboard" className="btn btn-primary btn-lg">
-                  Admin Panel
-                </Link>
-              )}
-              </div>
-            </div>
-          </div>
-          <div className="hero-right">
-            <div className="hero-mission">
-              <h2 className="mission-title">Our Mission</h2>
-              <p className="mission-text">
-                At Mentora, we believe that the right guidance can transform lives. Our mission is to bridge the gap between aspiring learners and experienced professionals, creating meaningful mentorship connections that empower students to unlock their full potential. Whether you're navigating your career path, mastering a new skill, or seeking expert advice — we're here to connect you with mentors who truly care about your growth.
-              </p>
-            </div>
-          </div>
+      <section
+        className="px-4 min-h-[75vh] pt-12 pb-2"
+        style = { {
+        backgroundImage: `
+            radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.50) 0%, transparent 35%),
+            radial-gradient(circle at 100% 100%, rgba(0, 65, 130, 0.33) 0%, transparent 35%)
+          `,
+        backgroundBlendMode: 'overlay',
+        backgroundRepeat: 'repeat',
+        backgroundSize: '100% 100%'
+      } }
+      >
+
+        <div className='relative max-w-max mx-auto'>
+          <h1 className='text-center text-4xl leading-[3rem] tracking-tight font-semibold drop-shadow-sm'>
+            The Simplest Way to Find Tutors Near You
+          </h1>
+            <img src="/crown.png" alt="Crown Icon" className="inline-block w-16 h-16 absolute -top-11 -left-3 -rotate-12" />
         </div>
+
+        <h2 className='text-center text-xl text-gray-700 mt-8'>
+          Connect with expert tutors in your city and get help with your studies.
+        </h2>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+          <Link to="/browse-mentors" className="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 text-center transition relative shadow-sm border-2 border-blue-600">
+            Browse Available Tutors
+            <span className='absolute text-white bg-red-600 rounded-full px-2 py-1 text-xs -top-1 -right-3 animate-bounce'>9 Available</span>
+          </Link>
+          <Link to="/signup" className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 text-center transition shadow-sm border-2 border-blue-600">
+            Join as a Tutor
+          </Link>
+        </div>
+
+        <ul className="mt-8 space-y-4 bg-white p-5 rounded-xl">
+
+          <li className="flex items-center gap-4 rounded-xl border border-blue-100 bg-blue-50/40 p-4 transition hover:bg-blue-50">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
+              <LuUserCheck className="size-5" />
+            </span>
+            <p className="leading-snug text-gray-800">
+              Connect with experienced tutors in your city.
+            </p>
+          </li>
+
+          <li className="flex items-center gap-4 rounded-xl border border-indigo-100 bg-indigo-50/40 p-4 transition hover:bg-indigo-50">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
+              <LuMessageCircle className="size-5" />
+            </span>
+            <p className="leading-snug text-gray-800">
+              Get contact information on your favorite chat app.
+            </p>
+          </li>
+
+          <li className="flex items-center gap-4 rounded-xl border border-emerald-100 bg-emerald-50/40 p-4 transition hover:bg-emerald-50">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
+              <LuBadgeCheck className="size-5" />
+            </span>
+            <p className="leading-snug text-gray-800">
+              Completely free for students! Just sign up and look for tutors.
+            </p>
+          </li>
+
+        </ul>
+
+        <div className='w-64 border-b-4 border-double h-1 mx-auto mt-8' />
+        
       </section>
 
       {/* How It Works Section */}
